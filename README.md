@@ -1,42 +1,46 @@
 # Computer Info Checker
 
-Python을 활용한 컴퓨터 하드웨어 정보 수집 및 시스템 보안 분석
+Collecting computer hardware information and analyzing system security with Python.
 
-## 수집 정보
+## Collected information
 
-| 수집 정보 | 교과 연계 | 정보보안 연계 |
+| Information | Computer architecture topic | Security topic |
 |---|---|---|
-| CPU 모델 및 코어 수 | CPU 구조 | 시스템 환경 식별 |
-| CPU 아키텍처 | 명령어 집합 | 프로그램 실행 환경 분석 |
-| RAM 용량 및 사용량 | 주기억장치 | 시스템 자원 모니터링 |
-| 저장장치 용량 | 보조기억장치 | 저장장치 관리 |
-| 운영체제 정보 | 시스템 소프트웨어 | 보안 업데이트 관리 |
-| GPU 정보 | 그래픽 처리 장치 | 시스템 구성 분석 |
-| 시스템 가동 시간 | 운영체제 관리 | 시스템 상태 점검 |
+| CPU model and core count | CPU structure | Identifying the system environment |
+| CPU architecture | Instruction set | Analyzing the program execution environment |
+| RAM capacity and usage | Main memory | Monitoring system resources |
+| Storage capacity | Secondary storage | Managing storage |
+| Operating system | System software | Managing security updates |
+| GPU | Graphics processing unit | Analyzing system configuration |
+| System uptime | OS management | Checking system health |
 
-## 보안 분석 항목
+## Security checks
 
-수집한 정보를 바탕으로 각 항목을 **양호 / 주의 / 위험**으로 판정합니다.
+Each item is rated **OK / Caution / Danger** based on the collected data.
 
-- 32비트·64비트 환경 (ASLR·DEP 메모리 보호)
-- RAM·저장장치 사용률 (75%·90% / 80%·90% 기준)
-- 운영체제 지원 여부와 마지막 보안 업데이트 날짜
-- GPU 드라이버 날짜 (1년 이상이면 주의)
-- 시스템 가동 시간 (7일·14일 이상이면 재부팅 권장)
+- 32-bit vs. 64-bit environment (ASLR and DEP memory protection)
+- RAM usage (caution at 75%, danger at 90%) and storage usage (caution at 80%, danger at 90%)
+- Whether the OS is still supported, and the date of the last security update
+- GPU driver age (caution if older than one year)
+- System uptime (reboot recommended after 7 days, strongly after 14 days)
 
-## 실행 방법
+> The program's output is in Korean.
 
-Python 3.8 이상, 표준 라이브러리만 사용합니다. (`psutil`을 설치하면 CPU 사용률도 표시)
+## Usage
+
+Requires Python 3.8+ and uses only the standard library. If `psutil` is installed, CPU usage is shown as well.
 
 ```bash
-python cli_ui.py          # 메뉴형 CLI 화면
-python cli_ui.py --all    # 전체 결과 한 번에 출력
-python computer_info_checker.py   # 텍스트 보고서 출력 + 파일 저장
+python cli_ui.py                  # interactive CLI menu
+python cli_ui.py --all            # print everything at once
+python computer_info_checker.py   # print a text report and save it to files
 ```
 
-보고서는 `reports/` 폴더에 `.txt`와 `.json`으로 저장됩니다.
+Reports are saved to the `reports/` folder as `.txt` and `.json`.
 
-## 파일 구성
+Supports Windows, Linux and macOS.
 
-- `computer_info_checker.py` — 정보 수집, 보안 분석, 보고서 저장
-- `cli_ui.py` — 색상·박스·막대그래프가 있는 CLI 화면
+## Files
+
+- `computer_info_checker.py` — data collection, security analysis, report saving
+- `cli_ui.py` — CLI screen with colors, boxes and usage bars
